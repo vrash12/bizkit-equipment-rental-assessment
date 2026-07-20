@@ -45,12 +45,27 @@
       equipmentList = await res.json();
       const select = document.getElementById("equipment");
       select.innerHTML = "";
-      equipmentList.forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = item.id;
-        opt.textContent = `${item.name} (PHP ${item.daily_rate}/day)`;
-        select.appendChild(opt);
-      });
+  equipmentList.forEach(item => {
+    const opt = document.createElement("option");
+    const isAvailable = item.status === "available";
+
+    opt.value = item.id;
+    opt.disabled = !isAvailable;
+
+    opt.textContent = isAvailable
+      ? `${item.name} (PHP ${item.daily_rate}/day)`
+      : `${item.name} (Under maintenance)`;
+
+    select.appendChild(opt);
+  });
+
+  const firstAvailable = equipmentList.find(
+    item => item.status === "available"
+  );
+
+  if (firstAvailable) {
+    select.value = firstAvailable.id;
+  }
     }
 
     function selectedEquipment() {
