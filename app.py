@@ -116,7 +116,12 @@ def calculate_total(daily_rate, days):
 
     TODO (Task 2): implement.
     """
-    raise NotImplementedError
+    total = daily_rate * days
+
+    if days >= 7:
+        total *= 0.90
+
+    return round(total, 2)
 
 
 # ---------------------------------------------------------------------------
