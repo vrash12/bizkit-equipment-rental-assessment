@@ -69,7 +69,7 @@ def rental_days(from_date, to_date):
 
     TODO (Task 1): implement.
     """
-    raise NotImplementedError
+    return (to_date - from_date).days + 1
 
 
 def dates_overlap(start_a, end_a, start_b, end_b):
@@ -78,16 +78,36 @@ def dates_overlap(start_a, end_a, start_b, end_b):
 
     TODO (Task 1): implement.
     """
-    raise NotImplementedError
+    return start_a < end_b and start_b < end_a
 
 
-def find_conflicting_booking(equipment_id, from_date, to_date, bookings):
-    """Return an existing, non-cancelled booking for this equipment that
-    conflicts with the given dates, or None.
+def find_conflicting_booking(
+    equipment_id,
+    from_date,
+    to_date,
+    bookings,
+):
+    """Return the first conflicting non-cancelled booking, or None."""
 
-    TODO (Task 1): implement.
-    """
-    raise NotImplementedError
+    for booking in bookings:
+        if booking["equipment_id"] != equipment_id:
+            continue
+
+        if booking.get("status") == "cancelled":
+            continue
+
+        existing_from = parse_date(booking["from_date"])
+        existing_to = parse_date(booking["to_date"])
+
+        if dates_overlap(
+            from_date,
+            to_date,
+            existing_from,
+            existing_to,
+        ):
+            return booking
+
+    return None
 
 
 def calculate_total(daily_rate, days):
